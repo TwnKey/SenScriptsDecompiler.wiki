@@ -25,7 +25,8 @@ An instruction is not defined only by its op code, but also by its control bytes
 
 Once this documentation is completed, the tool can read it and know exactly how to parse the scripting language and recompile it into binary.
 
-# Pseudocode
+# Language requirements
 
-
-
+We need this language to be:
+- Simple
+- Safe (should not let compile into dat if something is wrong, like an unrecognized function, too many parameters, etc)
