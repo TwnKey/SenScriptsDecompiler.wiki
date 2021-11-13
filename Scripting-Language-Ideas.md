@@ -37,14 +37,12 @@ no need for return values, no need for arithmetic
 **The Fifth Instruction:**\
 \
 This one is a challenge that needs to be adressed when chosing the language, because it can take any number of operands, since it finishes only when it reaches a 0x01 byte. This can lead to a very long instruction. It is also manipulating conditions which are better translated
-into a if / else statement rather than a simple function call. Thus we are looking for the most readable syntax there is for this type of instruction. Here's one of its use case in CS4:
-![image](https://user-images.githubusercontent.com/69110695/141621361-b2f5e35a-09d9-4934-b45f-62f5a66e8bf3.png)
-My understanding is that the byte "28" is one of the multiple operators accepted by this instruction, this particular one allowing to call an instruction passed as operand.
+into a if / else statement rather than a simple function call. Thus we are looking for the most readable syntax there is for this type of instruction. 
 
-Once the 0x01 byte is reached, there is always a pointer at the end of the instruction.\
 Here's the code decompiled with Ghidra:\
 ![image](https://user-images.githubusercontent.com/69110695/141640394-07c14a3a-04ea-4e77-8f42-541bc784d42a.png)\
-We can see that the sequence of operators/conditions/instructions is meant to return a value, and if it equals to 0, we use the pointer at the end of the instruction, otherwise we ignore it and proceed with the flow of the file.
+
+We can see that the sequence of operators/conditions/instructions is meant to return a value, and if it equals to 0 (often means a condition was not verified), we use the pointer at the end of the instruction, otherwise we ignore it and proceed with the flow of the file.
 
 The sequence of actions can contain 37 different operators, which I will try to list below. 
 They also might operate on an array of operands (uint) of size 99 (size is hardcoded) noted stack.
@@ -80,13 +78,22 @@ For simplicity we call the last operands added "a" and "b" with a the most recen
 | 25             | `b = (a & b)`  |
 | 26            | `b = b ^ a`  |
 | 27             | `b = (a \| b)` |
-| 28             | Executes the following instruction  |
+| 28             | Executes the following instruction, then b = what the instruction returned (some instructions seem to return something at a specific location in memory, not sure though)  |
 | 29             | `b = (a ~ b)`  |
 | 30             | Reads a word (2 bytes) value named wd, splits wd in two parts: first part is the 13 most significant bits called ptr, second part is the least significant 3 bits called i. Then checks if the ith bit of *ptr is true. |
 | 31             | Reads 1 byte bt, if (bt < 0x20), b = memory[bt], else b = 0 |
 | 32             | Reads 1 byte, which gives an index to one location in memory (I counted 18 of them) |
 | 33             | Reads a word (2 bytes), then a single byte, then runs a function that takes those two as parameters, no idea what it does; the result of that function is assigned to b|
 | 34             | no parameters, runs a function that returns a number (if negative, an ABS is applied); the result is assigned to b|
-| 35             | Reads 1 byte bt, if (bt < 0x100) b = integers_array_in_memory[bt]   |
+| 35             | Reads 1 byte bt, b = integers_array_in_memory[bt]   |
 | 36             | Reads 1 integer int (or float?), performs b = ((int & some_constant_location_in_memory) != 0)|
 | 37             | Reads 1 byte bt, reads an integer int in memory, if (int == 0), b = 0, else b = some_memory_location[bt] |
+
+We can now try to interpret what some of the 5th instructions do in CS4:
+![image](https://user-images.githubusercontent.com/69110695/141621361-b2f5e35a-09d9-4934-b45f-62f5a66e8bf3.png)
+
+First, the byte 28 indicates that we are executing the instruction that follows. This instruction returns a result, and after that, 4 is loaded in the stack, which finally gives a = 4, b = instruction's result. Then a "5" operator follows, which is b > a. This means the result of the sequence is instruction's result > 4. If this is untrue, it means instruction's result is less than or equal to 4, and that we jump to offset 80990.
+
+Another example:\
+![image](https://user-images.githubusercontent.com/69110695/141647481-fe74593d-bd2f-40bc-b895-48c4161e2f0f.png)
+Here we have operator 35, which is loading some value from memory into b at index 247. Then it loads -1 into a, and checks if (a != b). It will then jump if a == b.
