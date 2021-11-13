@@ -64,25 +64,25 @@ For simplicity we call the last operands added "a" and "b" with a the most recen
 | 9             | `b = (a && b)` |
 | 10             | `b = (a & b)` |
 | 11             | `b = (a \| b)`  |
-| 12             | Stop the sequence  |
-| 13             | Stop the sequence  |
-| 14            | Stop the sequence  |
-| 15             | Stop the sequence  |
-| 16             | Stop the sequence  |
-| 17             | Stop the sequence  |
-| 18             | Stop the sequence  |
-| 19             | Stop the sequence  |
-| 20             | Stop the sequence  |
-| 21             | Stop the sequence  |
-| 22             | Stop the sequence  |
-| 23             | Stop the sequence  |
-| 24             | Stop the sequence  |
+| 12             | `b = (a + b)`  |
+| 13             | `b = (a - b)`  |
+| 14            | `b = -b` |
+| 15             | `b = b ^ a`  |
+| 16             | `b = b * a`  |
+| 17             | `b = b / a`  |
+| 18             | `b = b % a`  |
+| 19             | Nothing  |
+| 20             | `b = b * a` |
+| 21             | `b = b / a`  |
+| 22             | `b = b % a`  |
+| 23             | `b = (a + b)`  |
+| 24             | `b = (a - b)`  |
 | 25             | `b = (a & b)`  |
-| 26            | Stop the sequence  |
+| 26            | `b = b ^ a`  |
 | 27             | `b = (a \| b)` |
-| 28             | Stop the sequence  |
-| 29             | Stop the sequence  |
-| 30             | Stop the sequence  |
+| 28             | Executes the following instruction  |
+| 29             | `b = (a ~ b)`  |
+| 30             | Reads a word (2 bytes) value named wd, splits wd in two parts: first part is the 13 most significant bits called ptr, second part is the least significant 3 bits called i. Then checks if the ith bit of *ptr is true. |
 | 31             | Stop the sequence  |
 | 32             | Stop the sequence  |
 | 33             | Stop the sequence  |
