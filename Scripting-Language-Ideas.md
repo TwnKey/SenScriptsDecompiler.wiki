@@ -95,5 +95,5 @@ We can now try to interpret what some of the 5th instructions do in CS4:
 First, the byte 28 indicates that we are executing the instruction that follows. This instruction returns a result, and after that, 4 is loaded in the stack, which finally gives a = 4, b = instruction's result. Then a "5" operator follows, which is b > a. This means the result of the sequence is instruction's result > 4. If this is untrue, it means instruction's result is less than or equal to 4, and that we jump to offset 80990.
 
 Another example:\
-![image](https://user-images.githubusercontent.com/69110695/141647481-fe74593d-bd2f-40bc-b895-48c4161e2f0f.png)
+![image](https://user-images.githubusercontent.com/69110695/141647481-fe74593d-bd2f-40bc-b895-48c4161e2f0f.png)\
 Here we have operator 35, which is loading some value from memory into b at index 247. Then it loads -1 into a, and checks if (a != b). It will then jump if a == b.
