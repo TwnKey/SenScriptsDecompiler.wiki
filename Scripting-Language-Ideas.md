@@ -83,10 +83,10 @@ For simplicity we call the last operands added "a" and "b" with a the most recen
 | 28             | Executes the following instruction  |
 | 29             | `b = (a ~ b)`  |
 | 30             | Reads a word (2 bytes) value named wd, splits wd in two parts: first part is the 13 most significant bits called ptr, second part is the least significant 3 bits called i. Then checks if the ith bit of *ptr is true. |
-| 31             | Stop the sequence  |
-| 32             | Stop the sequence  |
-| 33             | Stop the sequence  |
-| 34             | Stop the sequence  |
-| 35             | Stop the sequence  |
-| 36             | Stop the sequence  |
-| 37             | Stop the sequence  |
+| 31             | Reads 1 byte bt, if (bt < 0x20), b = memory[bt], else b = 0 |
+| 32             | Reads 1 byte, which gives an index to one location in memory (I counted 18 of them) |
+| 33             | Reads a word (2 bytes), then a single byte, then runs a function that takes those two as parameters, no idea what it does; the result of that function is assigned to b|
+| 34             | no parameters, runs a function that returns a number (if negative, an ABS is applied); the result is assigned to b|
+| 35             | Reads 1 byte bt, if (bt < 0x100) b = integers_array_in_memory[bt]   |
+| 36             | Reads 1 integer int (or float?), performs b = ((int & some_constant_location_in_memory) != 0)|
+| 37             | Reads 1 byte bt, reads an integer int in memory, if (int == 0), b = 0, else b = some_memory_location[bt] |
