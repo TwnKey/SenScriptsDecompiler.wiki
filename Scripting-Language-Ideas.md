@@ -46,28 +46,48 @@ Here's the code decompiled with Ghidra:\
 ![image](https://user-images.githubusercontent.com/69110695/141640394-07c14a3a-04ea-4e77-8f42-541bc784d42a.png)\
 We can see that the sequence of operators/conditions/instructions is meant to return a value, and if it equals to 0, we use the pointer at the end of the instruction, otherwise we ignore it and proceed with the flow of the file.
 
-The sequence of actions can contain 37 different operators, which I will try to list below:
+The sequence of actions can contain 37 different operators, which I will try to list below. 
+They also might operate on an array of operands (uint) of size 99 (size is hardcoded) noted operands here.
+For simplicity we call the last operands added "a" and "b" with a the most recent one.
+We also introduce the variable i which denotes the number of an operand in the sequence.
+
 | BYTE VALUE    | Meaning       |
 | ------------- | ------------- |
-| 0             | Preceeds an integer  |
-| 1             | Stop the sequence  |
-| 1             | Stop the sequence  |
-| 1             | Stop the sequence  |
-| 1             | Stop the sequence  |
-| 1             | Stop the sequence  |
-| 1             | Stop the sequence  |
-| 1             | Stop the sequence  |
-| 1             | Stop the sequence  |
-| 1             | Stop the sequence  |
-| 1             | Stop the sequence  |
-| 1             | Stop the sequence  |
-| 1             | Stop the sequence  |
-| 1             | Stop the sequence  |
-| 1             | Stop the sequence  |
-| 1             | Stop the sequence  |
-| 1             | Stop the sequence  |
-| 1             | Stop the sequence  |
-| 1             | Stop the sequence  |
-| 1             | Stop the sequence  |
-| 1             | Stop the sequence  |
-| 1             | Stop the sequence  |
+| 0             | Adds the integer following this operator to the list of operand (a = x) |
+| 1             | Stops the sequence |
+| 2             | EQUAL (a == b) |
+| 3             | NOT EQUAL (a != b)|
+| 4             | LESS THAN (b < a)|
+| 5             | GREATER THAN (b > a)|
+| 6             |   |
+| 7             | Stop the sequence  |
+| 8             | Stop the sequence  |
+| 9             | Stop the sequence  |
+| 10             | Stop the sequence  |
+| 11             | Stop the sequence  |
+| 12             | Stop the sequence  |
+| 13             | Stop the sequence  |
+| 14            | Stop the sequence  |
+| 15             | Stop the sequence  |
+| 16             | Stop the sequence  |
+| 17             | Stop the sequence  |
+| 18             | Stop the sequence  |
+| 19             | Stop the sequence  |
+| 20             | Stop the sequence  |
+| 21             | Stop the sequence  |
+| 22             | Stop the sequence  |
+| 23             | Stop the sequence  |
+| 24             | Stop the sequence  |
+| 25             | Stop the sequence  |
+| 26            | Stop the sequence  |
+| 27             | Stop the sequence  |
+| 28             | Stop the sequence  |
+| 29             | Stop the sequence  |
+| 30             | Stop the sequence  |
+| 31             | Stop the sequence  |
+| 32             | Stop the sequence  |
+| 33             | Stop the sequence  |
+| 34             | Stop the sequence  |
+| 35             | Stop the sequence  |
+| 36             | Stop the sequence  |
+| 37             | Stop the sequence  |
